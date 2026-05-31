@@ -7,7 +7,6 @@ import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.mockStatic;
-import static org.mockito.Mockito.verify;
 
 class HorseTest {
 
@@ -61,17 +60,17 @@ class HorseTest {
     }
 
     @Test
-    void getName(){
+    void getName() {
         assertEquals("name", horse.getName());
     }
 
     @Test
-    void getSpeed(){
+    void getSpeed() {
         assertEquals(2.4, horse.getSpeed());
     }
 
     @Test
-    void getDistance(){
+    void getDistance() {
         assertEquals(0, horse.getDistance());
     }
 

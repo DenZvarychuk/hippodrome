@@ -4,7 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
 
 class HippodromeTest {
 
@@ -35,7 +36,7 @@ class HippodromeTest {
     }
 
     @Test
-    void getHorsesUnmodifiable(){
+    void getHorsesUnmodifiable() {
         List<Horse> actualHorses = hippodrome.getHorses();
         assertAll(
                 () -> assertEquals(horses.size(), actualHorses.size()),
@@ -44,7 +45,7 @@ class HippodromeTest {
     }
 
     @Test
-    void getHorsesReturnsImmutable(){
+    void getHorsesReturnsImmutable() {
         assertAll(
                 () -> assertThrows(UnsupportedOperationException.class, () -> hippodrome.getHorses().add(new Horse("name", 2.4))),
                 () -> assertThrows(UnsupportedOperationException.class, () -> hippodrome.getHorses().remove(0))
@@ -52,7 +53,7 @@ class HippodromeTest {
     }
 
     @Test
-    void verifyMove(){
+    void verifyMove() {
         List<Horse> mockHorses = new ArrayList<>();
 
         for (int i = 1; i <= 50; i++) {
@@ -69,10 +70,10 @@ class HippodromeTest {
     }
 
     @Test
-    void shouldReturnWinner(){
+    void shouldReturnWinner() {
         List<Horse> horses = List.of(
-          new Horse("first", 3),
-          new Horse("second", 1)
+                new Horse("first", 10),
+                new Horse("second", 1)
         );
 
         Hippodrome hippodrome = new Hippodrome(horses);
