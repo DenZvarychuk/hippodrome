@@ -1,0 +1,10 @@
+2026-06-06 17:56:59,097 INFO  Main: Simulation started
+2026-06-06 17:56:59,103 DEBUG Horse: Horse created: name [Bucephalus], speed [2.4]
+2026-06-06 17:56:59,104 DEBUG Horse: Horse created: name [Ace of Spades], speed [2.5]
+2026-06-06 17:56:59,104 DEBUG Horse: Horse created: name [Zephyr], speed [2.6]
+2026-06-06 17:56:59,104 DEBUG Horse: Horse created: name [Blaze], speed [2.7]
+2026-06-06 17:56:59,104 DEBUG Horse: Horse created: name [Lobster], speed [2.8]
+2026-06-06 17:56:59,104 DEBUG Horse: Horse created: name [Pegasus], speed [2.9]
+2026-06-06 17:56:59,104 DEBUG Horse: Horse created: name [Cherry], speed [3.0]
+2026-06-06 17:56:59,104 DEBUG Hippodrome: Hippodrome initialized with 7 horses
+2026-06-06 17:56:59,104 INFO  Main: Race started. Number of horses: 7
