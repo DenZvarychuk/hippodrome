@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+
+    <Properties>
+        <Property name="LOG_DIR">logs</Property>
+    </Properties>
+
+    <Appenders>
+        <!-- output to console for test process
+        <Console name="CONSOLE" target="SYSTEM_OUT">
+            <PatternLayout pattern="%d{HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n"/>
+        </Console>
+        -->
+
+        <!-- new file creation every minute -->
+        <RollingFile name="ROLLING"
+                     fileName="${LOG_DIR}/hippodrome.log"
+                     filePattern="${LOG_DIR}/hippodrome.%d{yyyy-MM-dd-HH-mm}.log"
+                     append="true">
+            <PatternLayout pattern="%d %-5p %c: %m%n"/>
+            <Policies>
+                <TimeBasedTriggeringPolicy interval="1" modulate="true"/>
+                <!-- Another way, but creates a file with timestamp of creation
+                <CronTriggeringPolicy evaluateOnStartup="true" schedule="0 * * * * ?"/>
+                -->
+                <!-- plus one way, roll on every run
+                <OnStartupTriggeringPolicy minSize="0"/>
+                -->
+
+            </Policies>
+            <DefaultRolloverStrategy>
+                <!-- delete log files older than 10 minutes -->
+                <!-- while program running file being deleted once a new being created -->
+                <Delete basePath="${LOG_DIR}" maxDepth="1">
+                    <IfFileName glob="hippodrome.*.log" />
+                    <IfLastModified age="10m" />
+                </Delete>
+            </DefaultRolloverStrategy>
+
+        </RollingFile>
+    </Appenders>
+
+    <Loggers>
+        <Root level="DEBUG">
+            <AppenderRef ref="ROLLING"/>
+            <!-- <AppenderRef ref="CONSOLE"/> -->
+        </Root>
+    </Loggers>
+
+</Configuration>

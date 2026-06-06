@@ -13,6 +13,7 @@
         <maven.compiler.target>15</maven.compiler.target>
         <junit.version>6.1.0</junit.version>
         <mockito.version>5.23.0</mockito.version>
+        <log4j2-version>2.26.0</log4j2-version>
     </properties>
 
     <dependencies>
@@ -54,9 +55,21 @@
             <scope>test</scope>
         </dependency>
 
+        <!-- Log4J2 -->
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-core</artifactId>
+            <version>${log4j2-version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-api</artifactId>
+            <version>${log4j2-version}</version>
+        </dependency>
 
     </dependencies>
-
+    <!--
     <build>
         <plugins>
 
@@ -83,6 +96,7 @@
 
         </plugins>
     </build>
+    -->
 
 
 </project>
